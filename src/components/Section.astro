@@ -20,8 +20,8 @@ const { id, label, headlineStart, headlineEnd } = Astro.props;
   aria-labelledby={`${id}-title`}
   class="mx-auto grid max-w-(--container-content) gap-6 px-(--spacing-gutter) pt-(--spacing-section) md:grid-cols-[13rem_1fr] md:gap-12"
 >
-  <p class="border-t border-border pt-4 text-xs tracking-[0.14em] text-text-muted uppercase">{label}</p>
-  <div>
+  <p class="reveal border-t border-border pt-4 text-xs tracking-[0.14em] text-text-muted uppercase">{label}</p>
+  <div class="reveal">
     <h2 id={`${id}-title`} class="text-[2.4rem] sm:text-5xl lg:text-6xl">
       {headlineStart} <em>{headlineEnd}</em>
     </h2>
