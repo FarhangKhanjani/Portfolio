@@ -50,3 +50,16 @@ export function pickLocalized(field: Localized, lang: Lang): { text: string; fal
   if (value && value.trim().length > 0) return { text: value, fallback: false };
   return { text: field.en, fallback: lang !== 'en' };
 }
+
+/**
+ * Format a "YYYY-MM" month for display: "Apr 2026" (en), "Apr. 2026" (de-AT).
+ * de-AT uses Austrian month names, e.g. "Jän." for January.
+ */
+export function formatMonth(yearMonth: string, lang: Lang): string {
+  const [year, month] = yearMonth.split('-').map(Number);
+  return new Intl.DateTimeFormat(lang === 'de' ? 'de-AT' : 'en-GB', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year!, month! - 1, 1)));
+}
