@@ -10,6 +10,7 @@ import Chapter from '@/components/Chapter.astro';
 import ContactSection from '@/components/ContactSection.astro';
 import ExperienceSection from '@/components/ExperienceSection.astro';
 import Hero from '@/components/Hero.astro';
+import PersonSchema from '@/components/PersonSchema.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import SkillsSection from '@/components/SkillsSection.astro';
@@ -28,6 +29,7 @@ const s = t.story;
 ---
 
 <BaseLayout lang={lang}>
+  <PersonSchema slot="head" lang={lang} />
   <SiteHeader lang={lang} />
 
   <main id="main">

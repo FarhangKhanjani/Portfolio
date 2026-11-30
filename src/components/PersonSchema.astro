@@ -1,0 +1,33 @@
+---
+/**
+ * JSON-LD "Person" structured data, so search engines understand who the site
+ * is about (name, role, education, profiles). Rendered on the home pages.
+ */
+import { site } from '@/config/site';
+import type { Lang } from '@/i18n/config';
+import { localizePath, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Farhang Khanjani',
+  url: new URL(localizePath('/', lang), Astro.site).href,
+  jobTitle: 'AI Engineer',
+  description: t.meta.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Linz', addressCountry: 'AT' },
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Johannes Kepler University Linz', url: 'https://www.jku.at' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Islamic Azad University, Tehran Branch' },
+  knowsLanguage: ['en', 'de', 'fa'],
+  knowsAbout: ['Machine learning', 'Computer vision', 'Large language models', 'Retrieval-augmented generation', 'Data science'],
+  sameAs: [site.links.linkedin, site.links.github, site.links.upwork],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(person)} />
