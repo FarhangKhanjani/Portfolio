@@ -1,0 +1,32 @@
+---
+/**
+ * 404 page. Static hosting serves one 404 for every URL, so it speaks both
+ * languages: English first, German below, each with a link home.
+ */
+import SiteFooter from '@/components/SiteFooter.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { useTranslations } from '@/i18n/utils';
+
+const en = useTranslations('en').notFound;
+const de = useTranslations('de').notFound;
+---
+
+<BaseLayout lang="en" title={en.title} noindex>
+  <main id="main" class="mx-auto flex min-h-[80svh] max-w-(--container-content) flex-col justify-center px-(--spacing-gutter) py-24">
+    <p aria-hidden="true" lang="fa" dir="rtl" class="text-left font-persian text-5xl text-accent">فردا</p>
+    <h1 class="mt-6 text-5xl sm:text-7xl">{en.title} <em>404</em></h1>
+    <p class="mt-5 max-w-(--container-prose) text-lg text-text/85">{en.body}</p>
+    <a href="/" class="mt-8 self-start rounded-full bg-text px-6 py-3 font-semibold text-bg transition hover:bg-accent">
+      {en.home}
+    </a>
+
+    <div lang="de-AT" class="mt-16 border-t border-border pt-8">
+      <h2 class="text-3xl sm:text-4xl">{de.title}</h2>
+      <p class="mt-3 max-w-(--container-prose) text-text/85">{de.body}</p>
+      <a href="/de/" class="mt-5 inline-block border-b border-text/40 pb-0.5 transition-colors hover:border-accent hover:text-accent">
+        {de.home}
+      </a>
+    </div>
+  </main>
+  <SiteFooter lang="en" showLanguage={false} />
+</BaseLayout>

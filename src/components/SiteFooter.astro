@@ -7,9 +7,11 @@ import { useTranslations } from '@/i18n/utils';
 
 interface Props {
   lang: Lang;
+  /** Hide the language switch on pages that have no translation (e.g. 404). */
+  showLanguage?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, showLanguage = true } = Astro.props;
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
 ---
@@ -35,7 +37,7 @@ const year = new Date().getFullYear();
         {t.footer.source}
         <span class="sr-only">{t.a11y.opensInNewTab}</span>
       </a>
-      <LanguageToggle lang={lang} />
+      {showLanguage && <LanguageToggle lang={lang} />}
     </div>
   </div>
 </footer>
