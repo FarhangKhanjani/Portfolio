@@ -1,0 +1,59 @@
+---
+/** Compact timeline: work experience and education side by side on wide screens. */
+import Section from '@/components/Section.astro';
+import { education, experience, type TimelineItem } from '@/data/profile';
+import type { Lang } from '@/i18n/config';
+import { formatMonth, pickLocalized, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang).sections.experience;
+const tr = (field: Parameters<typeof pickLocalized>[0]) => pickLocalized(field, lang).text;
+
+const columns: { title: string; items: TimelineItem[] }[] = [
+  { title: t.work, items: experience },
+  { title: t.education, items: education },
+];
+---
+
+<Section id="experience" label={t.label} headlineStart={t.titleStart} headlineEnd={t.titleEnd}>
+  <div class="grid gap-12 lg:grid-cols-2 lg:gap-10">
+    {
+      columns.map((column) => (
+        <div>
+          <h3 class="font-sans text-xs font-medium tracking-[0.14em] text-iris-teal uppercase">{column.title}</h3>
+          <ol class="mt-5 space-y-8 border-l border-border">
+            {column.items.map((item) => (
+              <li class="relative pl-6">
+                <span
+                  aria-hidden="true"
+                  class:list={[
+                    'absolute top-1.5 -left-[5px] h-[9px] w-[9px] rounded-full',
+                    item.end ? 'bg-border' : 'bg-accent shadow-[0_0_12px_rgba(236,220,171,0.6)]',
+                  ]}
+                />
+                <p class="text-sm text-text-muted tabular-nums">
+                  <time datetime={item.start}>{formatMonth(item.start, lang)}</time>
+                  {' – '}
+                  {item.end ? <time datetime={item.end}>{formatMonth(item.end, lang)}</time> : t.present}
+                </p>
+                <p class="mt-1 text-lg font-medium text-text">{tr(item.title)}</p>
+                <p class="text-sm text-text-muted">
+                  {tr(item.org)} · {tr(item.place)}
+                </p>
+                <ul class="mt-3 space-y-2 text-[0.9375rem] leading-relaxed text-text/85">
+                  {item.points.map((point) => (
+                    <li>{tr(point)}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    }
+  </div>
+</Section>

@@ -1,0 +1,32 @@
+---
+/**
+ * Wrapper for the plain, scannable sections after the story (skills,
+ * experience, contact). Same grid as the chapters, without the story marker.
+ * Content goes in the default slot and uses the full right column.
+ */
+interface Props {
+  id: string;
+  label: string;
+  headlineStart: string;
+  /** Rendered in italic accent color. */
+  headlineEnd: string;
+}
+
+const { id, label, headlineStart, headlineEnd } = Astro.props;
+---
+
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  class="mx-auto grid max-w-(--container-content) gap-6 px-(--spacing-gutter) pt-(--spacing-section) md:grid-cols-[13rem_1fr] md:gap-12"
+>
+  <p class="border-t border-border pt-4 text-xs tracking-[0.14em] text-text-muted uppercase">{label}</p>
+  <div>
+    <h2 id={`${id}-title`} class="text-[2.4rem] sm:text-5xl lg:text-6xl">
+      {headlineStart} <em>{headlineEnd}</em>
+    </h2>
+    <div class="mt-10">
+      <slot />
+    </div>
+  </div>
+</section>
