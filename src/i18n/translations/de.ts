@@ -6,10 +6,11 @@ import type { Dictionary } from './en';
  */
 export const de: Dictionary = {
   meta: {
-    siteName: 'Farhang',
-    title: 'Farhang | KI-Engineer, der liefert',
+    siteName: 'Farhang Khanjani',
+    title: 'Farhang Khanjani | KI-Engineer, der liefert',
     description:
       'MSc-AI-Student an der JKU Linz, der funktionierende KI-Systeme von Anfang bis Ende baut. Offen für Werkstudent- und Einstiegsstellen in KI/ML, Data Science und Digitalisierung in Österreich.',
+    ogImageAlt: 'Farhang Khanjani: Früher baute ich Monster in meinem Kopf. Heute baue ich Dinge, die funktionieren.',
   },
   a11y: {
     skipToContent: 'Zum Inhalt springen',

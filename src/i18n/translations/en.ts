@@ -5,10 +5,11 @@
  */
 export const en = {
   meta: {
-    siteName: 'Farhang',
-    title: 'Farhang | AI engineer who ships',
+    siteName: 'Farhang Khanjani',
+    title: 'Farhang Khanjani | AI engineer who ships',
     description:
       'MSc AI student at JKU Linz building real, working AI systems end to end. Open to Werkstudent and entry-level roles in AI/ML, data science and digitalization in Austria.',
+    ogImageAlt: 'Farhang Khanjani: I used to build monsters in my head. Now I build things that work.',
   },
   a11y: {
     skipToContent: 'Skip to content',
