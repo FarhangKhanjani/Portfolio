@@ -84,6 +84,34 @@ To hide a project without deleting it, set `draft: true`.
 All interface text lives in `src/i18n/translations/`. `de.ts` is type-checked against `en.ts`, so a
 missing German string is a build error. Copy rule for both languages: no em dashes.
 
+## Social preview images
+
+The link previews (LinkedIn, Slack, WhatsApp) use `public/og/en.jpg` and `public/og/de.jpg`.
+They are rendered from the hero image and the headline in the translation files. Re-run after
+changing either:
+
+```bash
+node scripts/render-og.mjs
+```
+
+This needs Playwright with Chromium (`npx playwright install chromium`). It is a one-off tool,
+not a dependency of the site.
+
+## Quality checks (Phase 6)
+
+Measured locally with Lighthouse 13.6 (mobile: simulated slow 4G and a mid-range phone):
+
+| Page | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| `/` mobile | 100 | 100 | 100 | 100 |
+| `/` desktop | 100 | 100 | 100 | 100 |
+| `/de/` mobile | 100 | 100 | 100 | 100 |
+| `/de/` desktop | 100 | 100 | 100 | 100 |
+
+axe-core (WCAG 2.1 AA + best practices): 0 violations on `/`, `/de/` and `/404`, desktop and mobile.
+Text over the hero photo was measured separately against the actual pixels behind it:
+every line is at least 5.7:1 (WCAG AA needs 4.5:1).
+
 ## Deploy
 
 Deploys to Vercel from the `main` branch (set up in Phase 7). Vercel detects Astro automatically:
