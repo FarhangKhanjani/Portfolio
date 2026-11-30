@@ -40,7 +40,7 @@ const widths = [640, 960, 1280, 1920, 2560].filter((w) => w < heroImage.width).c
     <h1 id="hero-title" class="max-w-[14ch] text-[2.35rem] sm:max-w-[16ch] sm:text-6xl lg:max-w-[22ch] lg:text-[4.25rem]">
       {t.hero.headlineStart} <em>{t.hero.headlineEnd}</em>
     </h1>
-    <p class="mt-5 max-w-[34rem] text-base leading-relaxed text-text/85 sm:text-lg">{t.hero.subline}</p>
+    <p class="mt-5 max-w-[34rem] text-base leading-relaxed text-text sm:text-lg">{t.hero.subline}</p>
     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
       <a
         href="#work"
@@ -62,7 +62,9 @@ const widths = [640, 960, 1280, 1920, 2560].filter((w) => w < heroImage.width).c
   <div
     class="relative mx-auto mt-auto flex w-full max-w-[90rem] items-end justify-between gap-6 px-(--spacing-gutter) pb-6 md:pb-8"
   >
-    <p class="hero-caption max-w-[30rem] text-[0.8125rem] leading-relaxed text-text/90 sm:max-w-[44rem] sm:text-sm">
+    <p
+      class="hero-caption max-w-[30rem] rounded-md bg-bg/75 px-3 py-2 text-[0.8125rem] leading-relaxed text-text backdrop-blur-sm sm:max-w-[44rem] sm:text-sm"
+    >
       [{t.hero.caption}]
     </p>
     <a
@@ -83,7 +85,7 @@ const widths = [640, 960, 1280, 1920, 2560].filter((w) => w < heroImage.width).c
   /* Soft dark gradients: top for the header, left for the headline, bottom to blend into the page. */
   .hero-scrim {
     background:
-      linear-gradient(to bottom, rgb(14 23 16 / 0.75) 0%, rgb(14 23 16 / 0.6) 42%, transparent 66%),
+      linear-gradient(to bottom, rgb(14 23 16 / 0.82) 0%, rgb(14 23 16 / 0.78) 50%, transparent 74%),
       linear-gradient(to top, var(--color-bg) 0%, rgb(14 23 16 / 0.55) 18%, transparent 40%);
   }
 
@@ -93,7 +95,7 @@ const widths = [640, 960, 1280, 1920, 2560].filter((w) => w < heroImage.width).c
     }
     .hero-scrim {
       background:
-        radial-gradient(ellipse 55% 60% at 18% 30%, rgb(14 23 16 / 0.7), transparent 70%),
+        radial-gradient(ellipse 62% 78% at 18% 34%, rgb(14 23 16 / 0.86), rgb(14 23 16 / 0.6) 50%, transparent 78%),
         linear-gradient(to bottom, rgb(14 23 16 / 0.5) 0%, transparent 25%),
         linear-gradient(to top, var(--color-bg) 0%, rgb(14 23 16 / 0.4) 14%, transparent 32%);
     }
