@@ -21,9 +21,11 @@ public/
   fonts/            Self-hosted fonts (Instrument Serif, Inter) + licenses
   demos/            Demo clips (MP4/WebM), served as-is
   favicon.svg
+  cv.pdf, de/lebenslauf.pdf   Downloadable CVs
 src/
   assets/images/    Images processed by Astro (WebP/AVIF, resized, lazy loaded)
   config/site.ts    Repo URL, personal links, Persian chapter markers
+  data/profile.ts   Skills, experience and education (bilingual), from the CV
   components/       Astro components (Hero, Chapter, SiteHeader, SiteFooter, ...)
     islands/        Svelte components that hydrate in the browser
     demos/          Interactive project demos (before/after slider, etc.)

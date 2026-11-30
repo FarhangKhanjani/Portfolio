@@ -7,9 +7,12 @@
  */
 import monsterImage from '@/assets/images/monster-light-tunnel.jpg';
 import Chapter from '@/components/Chapter.astro';
+import ContactSection from '@/components/ContactSection.astro';
+import ExperienceSection from '@/components/ExperienceSection.astro';
 import Hero from '@/components/Hero.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
+import SkillsSection from '@/components/SkillsSection.astro';
 import { persianMarkers, site } from '@/config/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Lang } from '@/i18n/config';
@@ -22,13 +25,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const s = t.story;
-
-// Sections still to be built in Phase 5. They exist now so the nav anchors work.
-const upcoming = [
-  { id: 'skills', title: t.sections.skills },
-  { id: 'experience', title: t.sections.experience },
-  { id: 'contact', title: t.sections.contact },
-];
 ---
 
 <BaseLayout lang={lang}>
@@ -77,21 +73,9 @@ const upcoming = [
       {s.vienna.body.map((p) => <p>{p}</p>)}
     </Chapter>
 
-    {
-      upcoming.map((section) => (
-        <section
-          id={section.id}
-          aria-labelledby={`${section.id}-title`}
-          class="mx-auto max-w-(--container-content) px-(--spacing-gutter) pt-(--spacing-section)"
-        >
-          {/* [TODO: Phase 5] Build this section. */}
-          <h2 id={`${section.id}-title`} class="border-t border-border pt-6 text-4xl sm:text-5xl">
-            {section.title}
-          </h2>
-          <p class="mt-4 text-sm text-text-muted">[{t.sections.comingSoon}]</p>
-        </section>
-      ))
-    }
+    <SkillsSection lang={lang} />
+    <ExperienceSection lang={lang} />
+    <ContactSection lang={lang} />
   </main>
 
   <SiteFooter lang={lang} />
