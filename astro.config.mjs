@@ -7,9 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  // [TODO: domain] Replace with the real custom domain before deploying.
-  // Used for canonical URLs, hreflang tags, Open Graph URLs and the sitemap.
-  site: 'https://example.com',
+  // The live domain. Used for canonical URLs, hreflang tags, Open Graph URLs and the sitemap.
+  site: 'https://farhangkhanjani.com',
 
   // Fully static output: every page is pre-rendered HTML. No server needed.
   output: 'static',
