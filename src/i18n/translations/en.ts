@@ -144,6 +144,68 @@ export const en = {
       cv: 'Download CV (PDF)',
     },
   },
+  legal: {
+    title: 'Imprint & privacy',
+    description: 'Imprint (disclosure under the Austrian Media Act) and privacy information for farhangkhanjani.com.',
+    footerLink: 'Imprint & privacy',
+    updated: 'Last updated: December 2026',
+    imprint: {
+      title: 'Imprint',
+      subtitle: 'Disclosure under § 25 of the Austrian Media Act (MedienG)',
+      ownerLabel: 'Owner and publisher',
+      owner: 'Farhang Khanjani',
+      residenceLabel: 'Place of residence',
+      residence: 'Linz, Austria',
+      contactLabel: 'Contact',
+      purposeLabel: 'Purpose of this website',
+      purpose: 'Personal portfolio with information about my work, projects and professional background.',
+    },
+    privacy: {
+      title: 'Privacy',
+      controller: {
+        title: 'Who is responsible',
+        body: ['Farhang Khanjani, Linz, Austria. You can reach me at the email address above.'],
+      },
+      cookies: {
+        title: 'No cookies',
+        body: [
+          'This website does not set cookies and does not use tracking that recognizes you across visits. Fonts and images are served from this website itself, so no requests go to Google Fonts or similar services.',
+        ],
+      },
+      hosting: {
+        title: 'Hosting',
+        body: [
+          'This website is hosted by Vercel Inc. When you visit, Vercel processes technical data that every browser sends, such as your IP address, browser type, the requested page and the time. This is necessary to deliver the website and keep it secure (Art. 6(1)(f) GDPR, legitimate interest). Vercel may process this data in the USA.',
+        ],
+        linkText: "Vercel's privacy policy",
+      },
+      analytics: {
+        title: 'Visitor statistics',
+        body: [
+          'I use Vercel Web Analytics to see how many people visit and which pages they read. According to Vercel, it does not use cookies and counts visits with a short-lived anonymous identifier that is discarded within 24 hours, so you cannot be recognized on later days. Legal basis: Art. 6(1)(f) GDPR, my legitimate interest in understanding how the website is used.',
+        ],
+      },
+      email: {
+        title: 'Email',
+        body: [
+          'If you write to me, I use your email address and message only to reply, and delete them once they are no longer needed for that conversation (Art. 6(1)(b) and (f) GDPR).',
+        ],
+      },
+      links: {
+        title: 'Links to other websites',
+        body: [
+          'Links to GitHub, LinkedIn, Upwork and YouTube open those services, where their own privacy policies apply. Nothing is loaded from them while you are on this website.',
+        ],
+      },
+      rights: {
+        title: 'Your rights',
+        body: [
+          'You have the right to access, correct, delete or restrict the processing of your data, to data portability, and to object to processing. To use these rights, write to me at the email address above.',
+          'You can also lodge a complaint with the Austrian Data Protection Authority (Datenschutzbehörde):',
+        ],
+      },
+    },
+  },
   footer: {
     builtWith: 'Built with Astro and an AI pair programmer.',
     source: 'Source on GitHub',

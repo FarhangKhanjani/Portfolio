@@ -143,6 +143,68 @@ export const de: Dictionary = {
       cv: 'Lebenslauf herunterladen (PDF)',
     },
   },
+  legal: {
+    title: 'Impressum & Datenschutz',
+    description: 'Impressum (Offenlegung gemäß Mediengesetz) und Datenschutzerklärung für farhangkhanjani.com.',
+    footerLink: 'Impressum & Datenschutz',
+    updated: 'Stand: Dezember 2026',
+    imprint: {
+      title: 'Impressum',
+      subtitle: 'Offenlegung gemäß § 25 Mediengesetz (MedienG)',
+      ownerLabel: 'Medieninhaber',
+      owner: 'Farhang Khanjani',
+      residenceLabel: 'Wohnort',
+      residence: 'Linz, Österreich',
+      contactLabel: 'Kontakt',
+      purposeLabel: 'Grundlegende Richtung',
+      purpose: 'Persönliche Website mit Informationen über meine Arbeit, meine Projekte und meinen beruflichen Werdegang.',
+    },
+    privacy: {
+      title: 'Datenschutz',
+      controller: {
+        title: 'Verantwortlicher',
+        body: ['Farhang Khanjani, Linz, Österreich. Sie erreichen mich unter der oben genannten E-Mail-Adresse.'],
+      },
+      cookies: {
+        title: 'Keine Cookies',
+        body: [
+          'Diese Website setzt keine Cookies und verwendet kein Tracking, das Sie über mehrere Besuche hinweg wiedererkennt. Schriften und Bilder werden direkt von dieser Website geladen, es gibt also keine Anfragen an Google Fonts oder ähnliche Dienste.',
+        ],
+      },
+      hosting: {
+        title: 'Hosting',
+        body: [
+          'Diese Website wird von Vercel Inc. gehostet. Beim Aufruf verarbeitet Vercel technische Daten, die jeder Browser übermittelt, etwa Ihre IP-Adresse, den Browsertyp, die aufgerufene Seite und den Zeitpunkt. Das ist nötig, um die Website auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse). Vercel kann diese Daten auch in den USA verarbeiten.',
+        ],
+        linkText: 'Datenschutzerklärung von Vercel',
+      },
+      analytics: {
+        title: 'Besucherstatistik',
+        body: [
+          'Ich nutze Vercel Web Analytics, um zu sehen, wie viele Menschen die Website besuchen und welche Seiten sie lesen. Laut Vercel werden dabei keine Cookies verwendet; Besuche werden über eine kurzlebige anonyme Kennung gezählt, die innerhalb von 24 Stunden verworfen wird. Sie können daher an späteren Tagen nicht wiedererkannt werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse, die Nutzung der Website zu verstehen.',
+        ],
+      },
+      email: {
+        title: 'E-Mail',
+        body: [
+          'Wenn Sie mir schreiben, verwende ich Ihre E-Mail-Adresse und Ihre Nachricht nur, um zu antworten, und lösche sie, sobald sie dafür nicht mehr nötig sind (Art. 6 Abs. 1 lit. b und f DSGVO).',
+        ],
+      },
+      links: {
+        title: 'Links zu anderen Websites',
+        body: [
+          'Links zu GitHub, LinkedIn, Upwork und YouTube öffnen diese Dienste, wo deren eigene Datenschutzerklärungen gelten. Solange Sie auf dieser Website sind, wird nichts von ihnen geladen.',
+        ],
+      },
+      rights: {
+        title: 'Ihre Rechte',
+        body: [
+          'Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten, auf Datenübertragbarkeit sowie auf Widerspruch gegen die Verarbeitung. Schreiben Sie mir dazu an die oben genannte E-Mail-Adresse.',
+          'Außerdem können Sie sich bei der österreichischen Datenschutzbehörde beschweren:',
+        ],
+      },
+    },
+  },
   footer: {
     builtWith: 'Gebaut mit Astro und einem KI-Pair-Programmer.',
     source: 'Quellcode auf GitHub',

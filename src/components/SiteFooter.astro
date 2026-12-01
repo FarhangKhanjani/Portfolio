@@ -3,7 +3,7 @@
 import LanguageToggle from '@/components/LanguageToggle.astro';
 import { site } from '@/config/site';
 import type { Lang } from '@/i18n/config';
-import { useTranslations } from '@/i18n/utils';
+import { localizePath, useTranslations } from '@/i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -27,7 +27,13 @@ const year = new Date().getFullYear();
       <span class="mx-2" aria-hidden="true">·</span>
       {t.footer.builtWith}
     </p>
-    <div class="flex items-center gap-6">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a
+        href={localizePath('/legal/', lang)}
+        class="underline decoration-border underline-offset-4 transition-colors hover:text-text hover:decoration-accent"
+      >
+        {t.legal.footerLink}
+      </a>
       <a
         href={site.repoUrl}
         target="_blank"

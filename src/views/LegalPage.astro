@@ -1,0 +1,101 @@
+---
+/**
+ * Imprint (Austrian Media Act § 25) and privacy information, shared by
+ * /legal/ (EN) and /de/legal/ (DE). Kept out of search results.
+ */
+import SiteFooter from '@/components/SiteFooter.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
+import { site } from '@/config/site';
+import type { Lang } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const all = useTranslations(lang);
+const t = all.legal;
+const p = t.privacy;
+const sections = [p.controller, p.cookies, p.hosting, p.analytics, p.email, p.links, p.rights];
+---
+
+<BaseLayout lang={lang} title={t.title} description={t.description} noindex>
+  <SiteHeader lang={lang} />
+  <main id="main" class="mx-auto max-w-(--container-prose) px-(--spacing-gutter) pt-32 pb-8 md:pt-40">
+    <h1 class="text-5xl sm:text-6xl">{t.title}</h1>
+
+    <section aria-labelledby="imprint" class="mt-12">
+      <h2 id="imprint" class="text-3xl sm:text-4xl">{t.imprint.title}</h2>
+      <p class="mt-2 text-sm text-text-muted">{t.imprint.subtitle}</p>
+      <dl class="mt-6 grid gap-x-8 gap-y-3 border-t border-border pt-6 sm:grid-cols-[12rem_1fr]">
+        <dt class="text-sm text-text-muted">{t.imprint.ownerLabel}</dt>
+        <dd>{t.imprint.owner}</dd>
+        <dt class="text-sm text-text-muted">{t.imprint.residenceLabel}</dt>
+        <dd>{t.imprint.residence}</dd>
+        <dt class="text-sm text-text-muted">{t.imprint.contactLabel}</dt>
+        <dd>
+          <a
+            data-email
+            data-u={site.emailParts.user}
+            data-d={site.emailParts.domain}
+            href="#imprint"
+            class="text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
+          >
+            <span data-email-text>{all.sections.contact.emailFallback}</span>
+          </a>
+        </dd>
+        <dt class="text-sm text-text-muted">{t.imprint.purposeLabel}</dt>
+        <dd>{t.imprint.purpose}</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="privacy" class="mt-16">
+      <h2 id="privacy" class="text-3xl sm:text-4xl">{t.privacy.title}</h2>
+      <div class="legal-body mt-6 space-y-8 border-t border-border pt-6">
+        {
+          sections.map((section) => (
+            <div>
+              <h3 class="font-sans text-base font-semibold">{section.title}</h3>
+              {section.body.map((paragraph) => (
+                <p class="mt-2 leading-relaxed text-text/85">{paragraph}</p>
+              ))}
+              {section === p.hosting && (
+                <p class="mt-2">
+                  <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+                    {p.hosting.linkText}
+                    <span class="sr-only"> {all.a11y.opensInNewTab}</span>
+                  </a>
+                </p>
+              )}
+              {section === p.rights && (
+                <p class="mt-2">
+                  <a href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferrer">
+                    dsb.gv.at
+                    <span class="sr-only"> {all.a11y.opensInNewTab}</span>
+                  </a>
+                </p>
+              )}
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-12 text-sm text-text-muted">{t.updated}</p>
+    </section>
+  </main>
+  <SiteFooter lang={lang} />
+</BaseLayout>
+
+<style>
+  .legal-body a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+</style>
+
+<script>
+  import '@/scripts/reveal-email';
+</script>

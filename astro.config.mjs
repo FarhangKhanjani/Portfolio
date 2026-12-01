@@ -29,7 +29,7 @@ export default defineConfig({
     svelte(),
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de-AT' } },
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => !page.includes('/404') && !page.includes('/legal'),
     }),
   ],
 
