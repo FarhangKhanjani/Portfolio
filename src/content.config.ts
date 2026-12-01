@@ -18,7 +18,10 @@ const localized = z.object({
 });
 
 /** Topic tags used by the project filter (Phase 8). Add new ones here. */
-export const projectTopics = ['CV', 'NLP', 'Healthcare', 'Automation', 'RecSys', 'RL', 'Web'] as const;
+export const projectTopics = ['CV', 'GenAI', 'Healthcare', 'Automation', 'Data', 'MLOps', 'RecSys', 'RL', 'Web'] as const;
+
+/** Link types a project can show. The site picks the icon and label from the type. */
+export const linkTypes = ['github', 'video', 'live', 'client'] as const;
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/projects' }),
@@ -27,9 +30,16 @@ const projects = defineCollection({
       title: z.string(),
       /** One line, shown on cards. */
       tagline: localized,
-      problem: localized,
-      approach: localized,
-      result: localized,
+      /** 2 to 3 short, factual highlights shown on the card. Real numbers only. */
+      highlights: z.array(localized).max(4).default([]),
+      /** Long-form sections for the project page. Optional until written. */
+      problem: localized.optional(),
+      approach: localized.optional(),
+      result: localized.optional(),
+
+      /** Where the work came from, shown as a small label on the card. */
+      context: z.enum(['client', 'personal', 'study']).default('personal'),
+      status: z.enum(['shipped', 'in-progress']).default('shipped'),
 
       /** Technologies, shown as tags: ['Python', 'OpenCV']. */
       stack: z.array(z.string()).min(1),
@@ -64,14 +74,16 @@ const projects = defineCollection({
           alt: localized,
         }),
         z.object({ type: z.literal('none') }),
-      ]),
+      ]).default({ type: 'none' }),
 
       /** Card / social image (optional). Put the file next to the MDX or in src/assets. */
       cover: image().optional(),
       coverAlt: localized.optional(),
 
-      githubUrl: z.url().optional(),
-      liveUrl: z.url().optional(),
+      /** Real links: code, video, live app or client profile. Shown as buttons on the card. */
+      links: z
+        .array(z.object({ type: z.enum(linkTypes), url: z.url(), label: localized.optional() }))
+        .default([]),
 
       /** Featured projects get the large cards. Aim for 3 to 4. */
       featured: z.boolean().default(false),
