@@ -5,12 +5,14 @@
  * Structure follows docs/story.md: hero, prologue, four chapters and an
  * epilogue, then the plain, scannable sections (skills, experience, contact).
  */
+import { getCollection } from 'astro:content';
 import monsterImage from '@/assets/images/monster-light-tunnel.jpg';
 import Chapter from '@/components/Chapter.astro';
 import ContactSection from '@/components/ContactSection.astro';
 import ExperienceSection from '@/components/ExperienceSection.astro';
 import Hero from '@/components/Hero.astro';
 import PersonSchema from '@/components/PersonSchema.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import SkillsSection from '@/components/SkillsSection.astro';
@@ -26,6 +28,13 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const s = t.story;
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const more = projects.filter((p) => !p.data.featured);
+const byId = (id: string) => projects.find((p) => p.id === id);
+// Projects linked from Chapter IV ("Why medicine").
+const diabetesProjects = ['clinical-guidelines-rag', 'diabetes-risk-prediction'].map(byId).filter((p) => p !== undefined);
 ---
 
 <BaseLayout lang={lang}>
@@ -63,12 +72,34 @@ const s = t.story;
 
     <Chapter id="work" marker={persianMarkers.proof} {...s.proof}>
       <p>{s.proof.intro}</p>
-      {/* [TODO: Phase 4] Featured project cards and the "More projects" grid go here. */}
-      <p class="text-sm text-text-muted">[{t.sections.comingSoon}]</p>
+      <Fragment slot="wide">
+        <div class="grid gap-5 lg:grid-cols-2">
+          {featured.map((project) => <ProjectCard project={project} lang={lang} />)}
+        </div>
+        {
+          more.length > 0 && (
+            <>
+              <h3 class="mt-14 font-sans text-xs font-medium tracking-[0.14em] text-iris-teal uppercase">{t.project.more}</h3>
+              <div class="mt-5 grid gap-5 md:grid-cols-2">
+                {more.map((project) => <ProjectCard project={project} lang={lang} size="compact" />)}
+              </div>
+            </>
+          )
+        }
+      </Fragment>
     </Chapter>
 
     <Chapter id="why" marker={persianMarkers.why} {...s.why}>
       {s.why.body.map((p) => <p>{p}</p>)}
+      {
+        diabetesProjects.length === 2 && (
+          <p>
+            {s.why.projectsLead}{' '}
+            <a href={`#project-${diabetesProjects[0]!.id}`}>{diabetesProjects[0]!.data.title}</a> {s.why.projectsJoin}{' '}
+            <a href={`#project-${diabetesProjects[1]!.id}`}>{diabetesProjects[1]!.data.title}</a>.
+          </p>
+        )
+      }
     </Chapter>
 
     <Chapter id="vienna" marker={persianMarkers.vienna} {...s.vienna}>

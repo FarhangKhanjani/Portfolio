@@ -85,7 +85,7 @@ export const en = {
       headlineStart: 'Things that',
       headlineEnd: 'work.',
       intro:
-        'Real projects for real clients and real problems. Each one shows the problem, my approach, the result and a demo.',
+        'Real projects for real clients and real problems, with real results and links to the work wherever it is public.',
     },
     why: {
       label: 'Chapter IV',
@@ -95,6 +95,8 @@ export const en = {
       body: [
         "My mom lives with diabetes, and I've always been curious about how the body and the brain work. That's why I want to work where AI meets medicine: helping people live better with diseases like hers.",
       ],
+      projectsLead: 'Two of my projects already work on diabetes:',
+      projectsJoin: 'and',
     },
     vienna: {
       label: 'Epilogue',
@@ -156,6 +158,15 @@ export const en = {
     code: 'Code',
     live: 'Live',
     back: 'Back to all projects',
+    more: 'More projects',
+    context: { client: 'Client project', personal: 'Personal project', study: 'Study project' },
+    inProgress: 'In progress',
+    links: {
+      github: 'Code on GitHub',
+      video: 'Watch the video',
+      live: 'Open the live demo',
+      client: 'Client work on Upwork',
+    },
     translationPending: 'This project is not translated yet, so it is shown in English.',
   },
   notFound: {

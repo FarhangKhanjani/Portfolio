@@ -45,10 +45,10 @@ keep this file in sync when the story changes. Copy rule: no em dashes.
 
 > Things that *work.*
 >
-> Real projects for real clients and real problems. Each one shows the problem, my approach,
-> the result and a demo.
+> Real projects for real clients and real problems, with real results and links to the work
+> wherever it is public.
 
-Featured projects follow (Phase 4).
+Followed by the project cards (src/content/projects/).
 
 ## Chapter IV · ۴ · The why
 

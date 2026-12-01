@@ -84,7 +84,7 @@ export const de: Dictionary = {
       headlineStart: 'Dinge, die',
       headlineEnd: 'funktionieren.',
       intro:
-        'Echte Projekte für echte Kunden und echte Probleme. Jedes zeigt das Problem, meinen Ansatz, das Ergebnis und eine Demo.',
+        'Echte Projekte für echte Kunden und echte Probleme, mit echten Ergebnissen und Links zur Arbeit, wo sie öffentlich ist.',
     },
     why: {
       label: 'Kapitel IV',
@@ -94,6 +94,8 @@ export const de: Dictionary = {
       body: [
         'Meine Mutter lebt mit Diabetes, und ich wollte schon immer verstehen, wie Körper und Gehirn funktionieren. Deshalb möchte ich dort arbeiten, wo KI auf Medizin trifft: damit Menschen besser mit Krankheiten wie ihrer leben können.',
       ],
+      projectsLead: 'Zwei meiner Projekte arbeiten bereits mit Diabetes:',
+      projectsJoin: 'und',
     },
     vienna: {
       label: 'Epilog',
@@ -155,6 +157,15 @@ export const de: Dictionary = {
     code: 'Code',
     live: 'Live',
     back: 'Zurück zu allen Projekten',
+    more: 'Weitere Projekte',
+    context: { client: 'Kundenprojekt', personal: 'Eigenes Projekt', study: 'Studienprojekt' },
+    inProgress: 'In Arbeit',
+    links: {
+      github: 'Code auf GitHub',
+      video: 'Video ansehen',
+      live: 'Live-Demo öffnen',
+      client: 'Kundenarbeit auf Upwork',
+    },
     translationPending: 'Dieses Projekt ist noch nicht übersetzt und wird daher auf Englisch angezeigt.',
   },
   notFound: {
