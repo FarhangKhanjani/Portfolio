@@ -77,12 +77,5 @@ const rowClass =
 </Section>
 
 <script>
-  // Assemble the email address in the browser.
-  document.querySelectorAll<HTMLAnchorElement>('a[data-email]').forEach((link) => {
-    const reverse = (s: string) => s.split('').reverse().join('');
-    const address = `${reverse(link.dataset.u ?? '')}@${reverse(link.dataset.d ?? '')}`;
-    link.href = `mailto:${address}`;
-    const text = link.querySelector('[data-email-text]');
-    if (text) text.textContent = address;
-  });
+  import '@/scripts/reveal-email';
 </script>
