@@ -99,7 +99,7 @@ not a dependency of the site.
 
 ## Quality checks (Phase 6)
 
-Measured locally with Lighthouse 13.6 (mobile: simulated slow 4G and a mid-range phone):
+Measured with Lighthouse 13.6 on the live site (mobile: simulated slow 4G and a mid-range phone):
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
@@ -114,8 +114,8 @@ every line is at least 5.7:1 (WCAG AA needs 4.5:1).
 
 ## Deploy
 
-Deploys to Vercel from the `main` branch (set up in Phase 7). Vercel detects Astro automatically:
-build command `npm run build`, output directory `dist`.
+Live at **https://farhangkhanjani.com**. Vercel deploys every push to `main` automatically (about 90 seconds).
+Vercel detects Astro: build command `npm run build`, output directory `dist`.
 
 ## License
 
