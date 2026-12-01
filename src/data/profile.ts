@@ -13,7 +13,7 @@ export interface SkillGroup {
 export const skillGroups: SkillGroup[] = [
   {
     title: { en: 'AI & LLMs', de: 'KI & LLMs' },
-    items: ['Claude API', 'RAG pipelines', 'LangChain', 'ChromaDB', 'Vector embeddings', 'Prompt engineering', 'Image & TTS generation'],
+    items: ['Claude API', 'RAG pipelines', 'LangChain', 'ChromaDB', 'Vector embeddings', 'Prompt engineering', 'Image & TTS generation', 'Higgsfield'],
   },
   {
     title: { en: 'Machine learning & vision', de: 'Machine Learning & Vision' },
@@ -29,7 +29,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: { en: 'AI-assisted development', de: 'KI-gestützte Entwicklung' },
-    items: ['Claude Code (daily)', 'Cursor'],
+    items: ['Claude Code (daily)', 'Cursor', 'ChatGPT', 'Lovable'],
   },
 ];
 
