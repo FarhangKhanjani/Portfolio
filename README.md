@@ -24,7 +24,7 @@ public/
   cv.pdf, de/lebenslauf.pdf   Downloadable CVs
 src/
   assets/images/    Images processed by Astro (WebP/AVIF, resized, lazy loaded)
-  config/site.ts    Repo URL, personal links, Persian chapter markers
+  config/site.ts    Repo URL, personal links, chapter markers
   data/profile.ts   Skills, experience and education (bilingual), from the CV
   components/       Astro components (Hero, Chapter, SiteHeader, SiteFooter, ...)
     islands/        Svelte components that hydrate in the browser
@@ -119,4 +119,4 @@ Vercel detects Astro: build command `npm run build`, output directory `dist`.
 
 ## License
 
-Code: [TODO: license]. Fonts (Instrument Serif, Inter, Vazirmatn): SIL Open Font License, see `public/fonts/`.
+Code: [TODO: license]. Fonts (Instrument Serif, Inter): SIL Open Font License, see `public/fonts/`.

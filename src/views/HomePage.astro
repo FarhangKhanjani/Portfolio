@@ -16,7 +16,7 @@ import ProjectCard from '@/components/ProjectCard.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
 import SiteHeader from '@/components/SiteHeader.astro';
 import SkillsSection from '@/components/SkillsSection.astro';
-import { persianMarkers, site } from '@/config/site';
+import { chapterMarkers, site } from '@/config/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import type { Lang } from '@/i18n/config';
 import { useTranslations } from '@/i18n/utils';
@@ -45,13 +45,13 @@ const diabetesProjects = ['clinical-guidelines-rag', 'diabetes-risk-prediction']
     <Hero lang={lang} />
 
     <div id="story">
-      <Chapter id="prologue" marker={persianMarkers.prologue} {...s.prologue}>
+      <Chapter id="prologue" marker={chapterMarkers.prologue} {...s.prologue}>
         {s.prologue.body.map((p) => <p>{p}</p>)}
       </Chapter>
 
       <Chapter
         id="monster"
-        marker={persianMarkers.monster}
+        marker={chapterMarkers.monster}
         {...s.monster}
         image={monsterImage}
         imageAlt={s.monster.imageAlt}
@@ -60,7 +60,7 @@ const diabetesProjects = ['clinical-guidelines-rag', 'diabetes-risk-prediction']
         {s.monster.body.map((p) => <p>{p}</p>)}
       </Chapter>
 
-      <Chapter id="turning-point" marker={persianMarkers.turn} {...s.turn}>
+      <Chapter id="turning-point" marker={chapterMarkers.turn} {...s.turn}>
         {s.turn.body.map((p) => <p>{p}</p>)}
         <p>
           {s.turn.proofBefore}<a href={site.repoUrl} target="_blank" rel="noopener noreferrer"
@@ -70,7 +70,7 @@ const diabetesProjects = ['clinical-guidelines-rag', 'diabetes-risk-prediction']
       </Chapter>
     </div>
 
-    <Chapter id="work" marker={persianMarkers.proof} {...s.proof}>
+    <Chapter id="work" marker={chapterMarkers.proof} {...s.proof}>
       <p>{s.proof.intro}</p>
       <Fragment slot="wide">
         <div class="grid gap-5 lg:grid-cols-2">
@@ -89,7 +89,7 @@ const diabetesProjects = ['clinical-guidelines-rag', 'diabetes-risk-prediction']
       </Fragment>
     </Chapter>
 
-    <Chapter id="why" marker={persianMarkers.why} {...s.why}>
+    <Chapter id="why" marker={chapterMarkers.why} {...s.why}>
       {s.why.body.map((p) => <p>{p}</p>)}
       {
         diabetesProjects.length === 2 && (
@@ -102,7 +102,7 @@ const diabetesProjects = ['clinical-guidelines-rag', 'diabetes-risk-prediction']
       }
     </Chapter>
 
-    <Chapter id="vienna" marker={persianMarkers.vienna} {...s.vienna}>
+    <Chapter id="vienna" marker={chapterMarkers.vienna} {...s.vienna}>
       {s.vienna.body.map((p) => <p>{p}</p>)}
     </Chapter>
 

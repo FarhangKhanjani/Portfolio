@@ -54,7 +54,7 @@ export const de: Dictionary = {
       ],
     },
     monster: {
-      label: 'Kapitel I',
+      label: 'Kapitel',
       meta: 'Das Monster',
       headlineStart: 'Jede Idee wurde zum',
       headlineEnd: 'Monster.',
@@ -66,7 +66,7 @@ export const de: Dictionary = {
         'Eine Person sitzt mit einem Laptop auf dem Boden, umgeben von einem wirbelnden Tunnel aus leuchtenden Fragmenten.',
     },
     turn: {
-      label: 'Kapitel II',
+      label: 'Kapitel',
       meta: 'Der Wendepunkt',
       headlineStart: 'Klein liefern.',
       headlineEnd: 'Dann wachsen lassen.',
@@ -79,7 +79,7 @@ export const de: Dictionary = {
       proofAfter: '.',
     },
     proof: {
-      label: 'Kapitel III',
+      label: 'Kapitel',
       meta: 'Der Beweis',
       headlineStart: 'Dinge, die',
       headlineEnd: 'funktionieren.',
@@ -87,7 +87,7 @@ export const de: Dictionary = {
         'Echte Projekte für echte Kunden und echte Probleme, mit echten Ergebnissen und Links zur Arbeit, wo sie öffentlich ist.',
     },
     why: {
-      label: 'Kapitel IV',
+      label: 'Kapitel',
       meta: 'Das Warum',
       headlineStart: 'Warum',
       headlineEnd: 'Medizin.',

@@ -11,7 +11,7 @@ keep this file in sync when the story changes. Copy rule: no em dashes.
 - Caption: `[MSc AI @ JKU Linz · open to Werkstudent roles in Vienna, up to 20h/week]`
 - Buttons: See my work, Download CV
 
-## Prologue · آغاز ("beginning") · 2017
+## Prologue · 2017
 
 > It started with one interview.
 >
@@ -20,7 +20,7 @@ keep this file in sync when the story changes. Copy rule: no em dashes.
 > clear the future looked when I gave myself space to think about it. I chose Computer
 > Engineering in Tehran as my way in.
 
-## Chapter I · ۱ · The monster
+## Chapter I · The monster
 
 > Every idea grew into a monster.
 >
@@ -29,7 +29,7 @@ keep this file in sync when the story changes. Copy rule: no em dashes.
 > finish. My first computer vision internship made it clear. Knowing things was never my
 > problem. Finishing was.
 
-## Chapter II · ۲ · The turning point
+## Chapter II · The turning point
 
 > Ship it small. *Then let it grow.*
 >
@@ -41,7 +41,7 @@ keep this file in sync when the story changes. Copy rule: no em dashes.
 > and review. I make the calls, test everything, and I don't ship what I can't explain. This site
 > is proof: built in small phases, every commit public on GitHub.
 
-## Chapter III · ۳ · The proof
+## Chapter III · The proof
 
 > Things that *work.*
 >
@@ -50,7 +50,7 @@ keep this file in sync when the story changes. Copy rule: no em dashes.
 
 Followed by the project cards (src/content/projects/).
 
-## Chapter IV · ۴ · The why
+## Chapter IV · The why
 
 > Why *medicine.*
 >
@@ -58,7 +58,7 @@ Followed by the project cards (src/content/projects/).
 > work. That's why I want to work where AI meets medicine: helping people live better with
 > diseases like hers.
 
-## Epilogue · فردا ("tomorrow") · Vienna
+## Epilogue · Vienna
 
 > Next stop: *Vienna.*
 >

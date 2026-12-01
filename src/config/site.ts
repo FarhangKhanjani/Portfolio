@@ -15,12 +15,16 @@ export const site = {
   emailParts: { user: 'inajnahk.gnahraf', domain: 'moc.liamg' },
 } as const;
 
-/** Persian chapter markers (decorative, hidden from screen readers). */
-export const persianMarkers = {
-  prologue: 'آغاز', // "beginning"
-  monster: '۱',
-  turn: '۲',
-  proof: '۳',
-  why: '۴',
-  vienna: 'فردا', // "tomorrow"
+/**
+ * Big markers in the chapter margin: Roman numerals for chapters, a light
+ * "spark" for the prologue and epilogue. Decorative; the label carries the number
+ * for screen readers.
+ */
+export const chapterMarkers = {
+  prologue: 'spark',
+  monster: 'I',
+  turn: 'II',
+  proof: 'III',
+  why: 'IV',
+  vienna: 'spark',
 } as const;

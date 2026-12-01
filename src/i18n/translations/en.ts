@@ -55,7 +55,7 @@ export const en = {
       ],
     },
     monster: {
-      label: 'Chapter I',
+      label: 'Chapter',
       meta: 'The monster',
       headlineStart: 'Every idea grew into',
       headlineEnd: 'a monster.',
@@ -67,7 +67,7 @@ export const en = {
         'A person sits on the ground with a laptop, surrounded by a swirling tunnel of glowing fragments.',
     },
     turn: {
-      label: 'Chapter II',
+      label: 'Chapter',
       meta: 'The turning point',
       headlineStart: 'Ship it small.',
       headlineEnd: 'Then let it grow.',
@@ -80,7 +80,7 @@ export const en = {
       proofAfter: '.',
     },
     proof: {
-      label: 'Chapter III',
+      label: 'Chapter',
       meta: 'The proof',
       headlineStart: 'Things that',
       headlineEnd: 'work.',
@@ -88,7 +88,7 @@ export const en = {
         'Real projects for real clients and real problems, with real results and links to the work wherever it is public.',
     },
     why: {
-      label: 'Chapter IV',
+      label: 'Chapter',
       meta: 'The why',
       headlineStart: 'Why',
       headlineEnd: 'medicine.',

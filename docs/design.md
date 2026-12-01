@@ -29,7 +29,7 @@ scene, elegant serif type next to a clean sans, light inside darkness, and a bra
 |---|---|---|
 | Headings, story lines | Instrument Serif 400 + italic | italic part of a headline is set in the accent color |
 | Body, UI | Inter (variable) | |
-| Chapter markers | Vazirmatn, subset to 3 KB (`public/fonts/vazirmatn-persian-subset.woff2`) | ۱ to ۴ for chapters, "آغاز" (beginning) for the prologue, "فردا" (tomorrow) for the epilogue. Decorative, hidden from screen readers |
+| Chapter markers | Instrument Serif | Roman numerals I to IV for chapters, a light "spark" (SVG) for the prologue and epilogue. Decorative; the label carries the number for screen readers |
 
 ## Color tokens
 
